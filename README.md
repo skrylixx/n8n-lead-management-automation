@@ -2,6 +2,23 @@
 
 A customer submits a test-drive request twice. The sales team needs one lead and the customer needs one confirmation. This workflow checks recent enquiries before saving a row or sending either email.
 
+## 🎥 Project Demonstration
+
+[▶ Watch the narrated video demonstration](https://drive.google.com/file/d/1bdUMPI8oCFBY7TfTyoAVra79b5wLUNl-/view?usp=sharing)
+
+This short walkthrough demonstrates the automation in action:
+
+- Business enquiry form submission
+- Automated lead storage in Google Sheets
+- Sales team email notifications
+- Customer confirmation emails
+- Duplicate detection and prevention within 24 hours
+- Error handling workflow configuration
+
+**Duration:** 1 minute 10 seconds  
+**Format:** Full HD video with narration and captions
+
+
 ## Walkthrough
 
 ```mermaid
