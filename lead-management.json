@@ -1,0 +1,336 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Full Name": "={{ $json['Full Name'] }}",
+            "Email Address": "={{ $json['Email Address'] }}",
+            "Phone Number": "={{ $json['Phone Number'] }}",
+            "Service Required": "={{ $json['Service Required'] }}",
+            "Message": "={{ $json.Message }}",
+            "Submitted at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email Address",
+              "displayName": "Email Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Service Required",
+              "displayName": "Service Required",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Submitted at",
+              "displayName": "Submitted at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        0
+      ],
+      "id": "ec8c58e4-45fd-42a1-b6ae-f2448cc345b9",
+      "name": "Append row in sheet"
+    },
+    {
+      "parameters": {
+        "sendTo": "sales@example.com",
+        "subject": "New Business Lead Received!",
+        "message": "=<h2>New Customer Enquiry!</h2>\n\n<p>A new lead has been submitted through your website.</p>\n\n<p><b>Name:</b> {{ $('Form Trigger').first().json['Full Name'] }}</p>\n<p><b>Email:</b> {{ $('Form Trigger').first().json['Email Address']}}</p>\n<p><b>Phone:</b> {{ $('Form Trigger').first().json['Phone Number'] }}</p>\n<p><b>Service:</b> {{ $('Form Trigger').first().json['Service Required'] }}</p>\n\n<p><b>Message:</b></p>\n<p>{{ $('Form Trigger').first().json['Message'] }}</p>\n\n<hr>\n<p>Automated notification from Lead Management System.</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "629876af-54b5-4fff-b5aa-32204662723b",
+      "name": "Send a message",
+      "webhookId": "6e4b6c61-cf86-4e91-9e34-bedc05e32cdd"
+    },
+    {
+      "parameters": {
+        "formTitle": "Business Enquiry Form",
+        "formDescription": "Submit your details and our team will contact you.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Full Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email Address",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Phone Number"
+            },
+            {
+              "fieldLabel": "Service Required",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Message",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        0,
+        0
+      ],
+      "id": "cd943d3f-4c94-4e5d-a8a2-a42792a5ee4e",
+      "name": "Form Trigger",
+      "webhookId": "19bc195e-e058-4cd6-b242-758a49fd6a76"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Form Trigger').first().json['Email Address'] }}",
+        "subject": "We've received your enquiry!",
+        "message": "=Hi {{ $('Form Trigger').first().json['Full Name'] }},  Thank you for reaching out to us!  We've successfully received your enquiry regarding {{ $('Form Trigger').first().json['Service Required'] }}.  Our team will review your request and get back to you as soon as possible.  We appreciate your interest!  Best regards, Customer Support Team",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1344,
+        0
+      ],
+      "id": "6ac16a39-b90f-426c-9d5d-b5d6cb1adbc4",
+      "name": "Send a message1",
+      "webhookId": "c3a26198-e1da-43f6-b244-17eec704b7f8"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Email Address",
+              "lookupValue": "={{ $('Form Trigger').item.json['Email Address'] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "820e490e-c8c2-44f1-9f32-c1fc9060e68c",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "43a19ea4-8ab2-45ac-9eb3-12f48af94b18",
+              "leftValue": "={{ $json.isDuplicate }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        672,
+        0
+      ],
+      "id": "9b34cbb8-14c4-43ac-90ec-cc4f65371bad",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "jsCode": "const lead = $('Form Trigger').first().json;\n\nconst normalize = value =>\n  String(value ?? '').trim().toLowerCase().replace(/\\s+/g, ' ');\n\nconst now = Date.now();\nconst oneDay = 24 * 60 * 60 * 1000;\n\nconst isDuplicate = $input.all().some(({ json: row }) => {\n  const emailMatch =\n    normalize(row['Email Address']) === normalize(lead['Email Address']);\n\n  const serviceMatch =\n    normalize(row['Service Required']) === normalize(lead['Service Required']);\n\n  const messageMatch =\n    normalize(row['Message']) === normalize(lead['Message']);\n\n  const submittedAt = Date.parse(row['Submitted at']);\n  const age = now - submittedAt;\n\n  return emailMatch &&\n    serviceMatch &&\n    messageMatch &&\n    Number.isFinite(submittedAt) &&\n    age >= 0 &&\n    age <= oneDay;\n});\n\nreturn [{\n  json: {\n    ...lead,\n    isDuplicate: Boolean(isDuplicate)\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "49bcfe78-b3f3-4edc-9807-a9edd4fbdbbb",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "connections": {
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "name": "Lead Management | Enquiry Intake",
+  "active": false
+}

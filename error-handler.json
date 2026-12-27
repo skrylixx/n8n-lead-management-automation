@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        16
+      ],
+      "id": "1c5cd6dd-6c96-42bf-a336-86240317e242",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "alerts@example.com",
+        "subject": "URGENT: Lead Management Workflow Failed",
+        "message": "=Workflow: {{ $json.workflow.name }}\n\nError: {{ $json.execution.error.message }}\n\nExecution ID: {{ $json.execution.id }}\n\nFailed Node: {{ $json.execution.lastNodeExecuted }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        160,
+        16
+      ],
+      "id": "dd06c6d6-1bdc-4b0f-b604-f7b1faef99d8",
+      "name": "Send a message",
+      "webhookId": "46a636f6-13df-412c-8593-4f5921c83b3f"
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "name": "Lead Management | Error Alerts",
+  "active": false
+}
